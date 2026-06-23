@@ -1,9 +1,14 @@
 CC := gcc
 
 BUILD_DIR := build
-TARGET := $(BUILD_DIR)/calendar.exe
 
-CFLAGS := -Wall -Wextra
+ifeq ($(OS), Windows_NT)
+TARGET := $(BUILD_DIR)/calendar.exe
+else
+TARGET := $(BUILD_DIR)/calendar
+endif
+
+CFLAGS := -Wall -Wextra -Wpedantic
 CPPFLAGS := -Iinclude
 
 SRC := $(wildcard src/*.c)

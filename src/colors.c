@@ -1,13 +1,15 @@
 #include "colors.h"
 
-void color_text_reset(HANDLE hConsole) {
-	SetConsoleTextAttribute(hConsole, FOREGROUND_WHITE);
-}
-
 enum COLOR_TARGET {
 	FOREGROUND,
 	BACKGROUND
 };
+
+#ifdef _WIN32
+
+void color_text_reset(HANDLE hConsole) {
+	SetConsoleTextAttribute(hConsole, FOREGROUND_WHITE);
+}
 
 static int get_color_code(enum COLOR color, enum COLOR_TARGET target) {
 	if (target == FOREGROUND) {
@@ -39,3 +41,28 @@ void color_text(HANDLE hConsole, enum COLOR fg_color, enum COLOR bg_color) {
         
 	SetConsoleTextAttribute(hConsole, fg_color_code | bg_color_code);
 }
+
+#elif __linux__
+
+#include <stdio.h>
+
+void color_text_reset() {
+	printf("\033[0m");
+}
+
+void color_text(enum COLOR fg_color, enum COLOR bg_color) {
+	if (fg_color == WHITE) {
+		printf("\033[37m");
+	} else if (fg_color == RED) {
+		printf("\033[31m");
+	} else if (fg_color == BLACK) {
+		printf("\033[30m");
+	}
+
+	if (bg_color == WHITE) {
+		printf("\033[47m");
+	}
+	
+}
+
+#endif
